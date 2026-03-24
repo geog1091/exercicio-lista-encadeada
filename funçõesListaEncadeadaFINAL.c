@@ -10,14 +10,14 @@ typedef struct no
 } no;
 struct no *corrente,*auxiliar,*inicio,*auxiliar2;
 
-void enterdata() // função que será utilizada dentro das outras para a inserção dos dados da struct.
+void enterdata() // funÃ§Ã£o que serÃ¡ utilizada dentro das outras para a inserÃ§Ã£o dos dados da struct.
 {
     printf("\nInforme o codigo");
     scanf("%d",&corrente->codigo);
     printf("\nInforme o nome");
     scanf("%s",&corrente->nome);
 }
-void classificacao() // função que recebe os inputs e os classifica em ordem alfabética, movendo os ponteiros de acordo.
+void classificacao() // funÃ§Ã£o que recebe os inputs e os classifica em ordem alfabÃ©tica, movendo os ponteiros de acordo.
 {
 int achou = 0;
 corrente = (no*)malloc (sizeof(no));
@@ -61,40 +61,7 @@ if(achou == 0 && strcmp(corrente->nome,auxiliar->nome)>= 0){
 }
 }
 
-void busca() //função que a realiza a busca de um dado da struct por meio do código dele (busca por int).
-{
-    int codBusca;
-    if(inicio!=NULL)
-    {
-        printf("\nInsira o codigo que esta buscando:\n");
-        scanf("%d",&codBusca);
-        while(auxiliar)
-        {
-            if(auxiliar->codigo==codBusca)
-            {
-                printf("Codigo:%d\n",auxiliar->codigo);
-                printf("Nome:%s\n",auxiliar->nome);
-                system("pause");
-                system("cls");
-
-            }
-            else
-            {
-                printf("Dados nao encontrados.\n");
-                system("pause");
-                system("cls");
-            }
-            auxiliar=auxiliar->next;
-        }
-    }
-    else
-    {
-        printf("Dados nao existentes.\n");
-        system("pause");
-        system("cls");
-    }
-}
-void consulta() //função que realiza a busca do dado por meio do nome na lista (busca por string)
+void consulta() //funÃ§Ã£o que realiza a busca do dado por meio do nome na lista (busca por string)
 {
     char busca[20];
     int achou = 0;
@@ -134,7 +101,7 @@ void consulta() //função que realiza a busca do dado por meio do nome na lista (
     }
 }
 
-void exibirlista() //função que exibe todos os itens dentro da lista.
+void exibirlista() //funÃ§Ã£o que exibe todos os itens dentro da lista.
 {
 auxiliar = inicio;
 while(auxiliar!=NULL){
@@ -144,7 +111,7 @@ while(auxiliar!=NULL){
 }
 }
 
-void remover() // função que remove um item da lista (realizado por meio da string)
+void remover() // funÃ§Ã£o que remove um item da lista (realizado por meio da string)
 {
 char busca[20];
 int achou = 0;
@@ -195,14 +162,13 @@ int main()
     int Op;
 
 
-    while(Op!=6)
+    while(Op!=5)
     {
         printf("--- [1] Insira dados ---\n");
-        printf("- [2] Busca (por código) -\n");
-        printf("- [3] Consulta por nome -\n");
-        printf("------ [4] Apagar -------\n");
-        printf("--- [5] Exibir Lista ---\n");
-        printf("------ [6] Sair  -------\n");
+        printf("- [2] Consulta por nome -\n");
+        printf("------ [3] Apagar -------\n");
+        printf("--- [4] Exibir Lista ---\n");
+        printf("------ [5] Sair  -------\n");
 
         scanf("%d",&Op);
         switch (Op)
@@ -211,19 +177,16 @@ int main()
             classificacao();
             break;
         case 2:
-            busca();
+             consulta();
             break;
         case 3:
-            consulta();
-            break;
-        case 4:
             remover();
             break;
-        case 5:
-            exibirlista();
+        case 4:
+           exibirlista();
             break;
-        case 6:
-            return 0;
+        case 5:
+         return 0;
         }
     }
 }
